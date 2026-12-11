@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Peaks</title>
+<meta name="description" content="MCP Peaks ranks 650+ MCP (Model Context Protocol) servers by quality score, GitHub stars and downloads. Search, filter, sort and shortlist, in 13 languages.">
+<meta property="og:title" content="MCP Peaks">
+<meta property="og:description" content="The strongest MCP servers, ranked by quality score. Search, filter, sort and shortlist, in 13 languages.">
+<meta property="og:type" content="website">
+<meta name="claude:search" content="MCP Peaks is a ranked directory of more than 650 MCP (Model Context Protocol) servers with quality score, GitHub stars, downloads and forks. Visitors search, filter by category, stars, license or package manager, sort by any column, page through the table and build a shortlist to copy. The interface and the server descriptions are available in 13 languages including right-to-left Arabic, English by default. Playful sticker look with a lavender wash, ink outlines and hard coloured shadows, in light and dark themes. Also called an MCP server leaderboard or catalog.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: data-table directory. Compact header with stat stickers, tab row, one horizontal filter bar, then a full-width sortable table with pagination. Sticker look: wash, ink outlines, hard coloured shadows. */
+:root{
+  --ink:#1b1a3a;
+  --on-cobalt:#ffffff;
+  --muted:#57577a;
+  --line:#dcdff0;
+  --bg:#ffffff;
+  --wash:#eef1ff;
+  --cobalt:#2f3bd6;
+  --mango:#ffc93c;
+  --pink:#ff5c8a;
+  --mint:#19b98a;
+  --danger:#c42847;
+  --edge:#1b1a3a;
+  --strip:#1b1a3a;
+  --on-pop:#1b1a3a;
+  --sticker:#ffffff;
+  --font:"Be Vietnam Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans CJK SC","PingFang SC","Hiragino Sans","Microsoft YaHei","Malgun Gothic","Noto Sans Devanagari","Noto Sans Arabic","Geeza Pro",Tahoma,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ink:#eef0ff;--muted:#a9abcf;--line:#34345c;--bg:#141330;--wash:#1d1c44;--cobalt:#8f99ff;--on-cobalt:#0d0c2a;--danger:#ff7d95;
+    --edge:#05051a;--strip:#0b0a22;--sticker:#f4f5ff;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink:#eef0ff;--muted:#a9abcf;--line:#34345c;--bg:#141330;--wash:#1d1c44;--cobalt:#8f99ff;--on-cobalt:#0d0c2a;--danger:#ff7d95;
+  --edge:#05051a;--strip:#0b0a22;--sticker:#f4f5ff;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14.5px/1.45 var(--font);overflow-x:clip}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--cobalt);outline-offset:2px}
+.wrap{max-width:1480px;margin:0 auto;padding:0 24px}
+
+/* header */
+.top{background:var(--wash);padding:26px 0 24px}
+.top .wrap{display:flex;flex-wrap:wrap;gap:18px 32px;align-items:center;justify-content:space-between}
+h1{font-weight:800;font-size:46px;line-height:1;letter-spacing:-.045em;margin:0 0 8px}
+h1 em{font-style:normal;color:var(--cobalt)}
+.tag{margin:0;color:var(--muted);font-size:15.5px}
+.stats{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.lang{border:2.5px solid var(--edge);border-radius:999px;background:var(--sticker);color:var(--on-pop);font-weight:700;padding:8px 12px;box-shadow:3px 4px 0 var(--edge);max-width:170px}
+.stat{display:flex;align-items:center;gap:10px;background:var(--sticker);color:var(--on-pop);border:2.5px solid var(--edge);border-radius:999px;padding-block:7px;padding-inline:12px 18px;box-shadow:3px 4px 0 var(--sh)}
+.stat:nth-child(1){--sh:var(--cobalt);transform:rotate(-2deg)}
+.stat:nth-child(2){--sh:var(--pink);transform:rotate(1.5deg)}
+.stat:nth-child(3){--sh:var(--edge);background:var(--mango);transform:rotate(-1deg)}
+.stat:nth-child(4){--sh:var(--mint);transform:rotate(2deg)}
+.stat i{width:14px;height:14px;border-radius:50%;border:2.5px solid var(--edge);background:var(--sh)}
+.stat:nth-child(3) i{background:#fff}
+.stat b{display:block;font-weight:800;font-size:18px;line-height:1.05;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat span{display:block;font-size:12px;line-height:1.1}
+
+/* tabs */
+.tabs{border-bottom:2.5px solid var(--edge)}
+.tabs .wrap{display:flex;gap:4px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.tabset{display:flex;gap:4px;flex-wrap:wrap}
+.tab{background:none;border:0;border-bottom:5px solid transparent;padding:14px 18px 9px;font-weight:700;font-size:15px;color:var(--muted);cursor:pointer;text-decoration:none}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--ink);font-weight:800;border-bottom-color:var(--mango)}
+.tab small{font-weight:800;background:var(--mint);color:var(--on-pop);border-radius:999px;padding:1px 8px;margin-inline-start:6px;font-size:12px}
+
+/* filter bar */
+.filters{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:22px 0 10px}
+.fld{border:2px solid var(--edge);border-radius:12px;background:var(--bg);box-shadow:2px 3px 0 var(--edge);padding:9px 12px;font-weight:500;min-width:0}
+input.fld{flex:1 1 220px;max-width:320px}
+input.fld:focus{box-shadow:3px 4px 0 var(--cobalt);outline:0}
+select.fld{flex:0 1 auto;max-width:230px}
+.pager{display:flex;align-items:center;gap:8px;margin-inline-start:auto}
+.pg{width:38px;height:38px;border:2px solid var(--edge);border-radius:12px;background:var(--sticker);color:var(--on-pop);font-weight:800;cursor:pointer;box-shadow:2px 3px 0 var(--edge)}
+.pg:disabled{opacity:.35;cursor:default;box-shadow:none}
+.pager b{font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
+.opts{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding:4px 0 18px;font-size:14px}
+.check{display:flex;gap:7px;align-items:center;cursor:pointer}
+.check input{width:16px;height:16px;accent-color:var(--cobalt);margin:0}
+.range{display:flex;align-items:center;gap:8px}
+.range input{width:130px;accent-color:var(--cobalt)}
+.range output{font-weight:800;font-variant-numeric:tabular-nums;min-width:2ch}
+.count{font-weight:800;margin-inline-end:4px}
+.count small{font-weight:400;color:var(--muted)}
+.link{background:none;border:0;padding:0;color:var(--cobalt);cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pickbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 14px;background:var(--mango);color:var(--on-pop);border:2.5px solid var(--edge);border-radius:14px;box-shadow:3px 4px 0 var(--edge);margin:22px 0 18px}
+.btn{padding:7px 16px;border:0;background:var(--cobalt);color:var(--on-cobalt);border-radius:12px;cursor:pointer;font-weight:700;box-shadow:0 3px 0 var(--edge)}
+.btn.ghost{background:var(--sticker);color:var(--on-pop);border:2px solid var(--edge);box-shadow:2px 3px 0 var(--edge)}
+
+/* table */
+.tbox{overflow-x:auto;border:2.5px solid var(--edge);border-radius:18px;box-shadow:5px 6px 0 var(--edge);background:var(--bg);margin-bottom:8px}
+table{border-collapse:collapse;width:100%;min-width:1240px}
+table.cats{min-width:720px}
+th{position:sticky;top:0;text-align:start;font-weight:800;font-size:12.5px;color:var(--muted);background:var(--wash);padding:12px 12px;white-space:nowrap;border-bottom:2px solid var(--edge)}
+th button{background:none;border:0;padding:0;font-weight:800;color:inherit;cursor:pointer}
+th button:hover{color:var(--ink)}
+th[aria-sort] button{color:var(--ink)}
+th[aria-sort] button::after{content:" ↓";color:var(--cobalt)}
+th[aria-sort="ascending"] button::after{content:" ↑"}
+td{padding:12px 12px;vertical-align:top;border-top:1.5px solid var(--line)}
+tbody tr:first-child td{border-top:0}
+tbody tr:hover td{background:color-mix(in srgb,var(--wash) 55%,transparent)}
+.r{text-align:end;font-variant-numeric:tabular-nums;white-space:nowrap}
+td.idx{color:var(--muted);font-variant-numeric:tabular-nums;width:1%}
+.pick{width:28px;height:28px;border:2px solid var(--edge);border-radius:50%;background:var(--sticker);color:var(--on-pop);cursor:pointer;line-height:1;font-size:15px;font-weight:800;padding:0}
+.pick:hover{background:var(--mango)}
+.pick[aria-pressed="true"]{background:var(--mint);box-shadow:2px 2px 0 var(--edge)}
+.repo{min-width:170px;max-width:240px}
+.repo small{display:block;color:var(--muted);font-size:12px;line-height:1.2}
+.repo a{font-weight:800;font-size:15px;letter-spacing:-.01em;text-decoration:none;overflow-wrap:anywhere}
+.repo a:hover{color:var(--cobalt);text-decoration:underline}
+.score{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 8px;border-radius:10px;background:var(--wash);font-weight:800;font-size:15.5px;font-variant-numeric:tabular-nums}
+.t1 .score{background:var(--mango);color:var(--on-pop);border:2px solid var(--edge);box-shadow:2px 3px 0 var(--edge);transform:rotate(-3deg)}
+.t3 .score,.t4 .score{color:var(--muted)}
+td.desc{color:var(--muted);min-width:260px;max-width:380px;overflow-wrap:anywhere}
+.tags{display:flex;flex-wrap:wrap;gap:5px;min-width:150px;max-width:230px}
+.chip{font-size:12px;line-height:1;padding:5px 9px;border-radius:8px;border:1.5px solid var(--line);white-space:nowrap;font-weight:500}
+.chip.cat-c{background:var(--cobalt);color:var(--on-cobalt);border-color:transparent;cursor:pointer;font-weight:700;white-space:normal;text-align:start;line-height:1.2}
+.chip.cat-c:hover{background:var(--ink);color:var(--bg)}
+.chip.tier{background:var(--mango);border-color:transparent;color:var(--on-pop);font-weight:800}
+.chip.new{background:var(--mint);border-color:transparent;color:var(--on-pop);font-weight:700}
+.chip.add{background:var(--pink);border-color:transparent;color:var(--on-pop);font-weight:700}
+.chip.bad{color:var(--danger);border-color:currentColor}
+.empty{padding:44px 20px;text-align:center;color:var(--muted)}
+.catname{font-weight:800;font-size:15px;background:none;border:0;padding:0;cursor:pointer;text-align:start}
+.catname:hover{color:var(--cobalt);text-decoration:underline}
+.bottom{display:flex;justify-content:flex-end;padding:14px 0 0}
+[hidden]{display:none!important}
+/* right-to-left: layout mirrors through logical properties; Latin names and English descriptions keep their own direction */
+[dir="rtl"] *{letter-spacing:0}
+[dir="rtl"] h1,[dir="rtl"] td.desc.en,[dir="rtl"] .repo{direction:ltr;text-align:right}
+[dir="rtl"] h1{letter-spacing:-.045em}
+[dir="rtl"] .score,[dir="rtl"] .pager b,[dir="rtl"] .stat b{direction:ltr;unicode-bidi:isolate}
+.about{padding:8px 0 56px;color:var(--muted);max-width:92ch}
+.about h2{font-weight:800;font-size:22px;letter-spacing:-.02em;color:var(--ink);margin:28px 0 4px}
+.about p{margin:0 0 10px}
+.about b{color:var(--ink)}
+.wave{display:block;width:100px;height:10px;margin-bottom:14px}
+@media (prefers-reduced-motion:no-preference){.pick,.pg,.tab,.fld{transition:background-color .12s,box-shadow .12s,border-color .12s}}
+@media (max-width:720px){
+  .wrap{padding:0 16px}
+  h1{font-size:38px}
+  .stat{padding-block:5px;padding-inline:9px 13px}
+  .tab{padding:12px 11px 8px;font-size:14px}
+  input.fld{max-width:none;flex-basis:100%}
+  select.fld{flex:1 1 44%;max-width:none}
+  .pager{margin-inline-start:0;width:100%;justify-content:space-between}
+  .pager select.fld{flex:0 0 auto;margin-inline-start:auto}
+  .pager{justify-content:flex-start}
+  .tbox{box-shadow:3px 4px 0 var(--edge)}
+  td,th{padding:10px 9px}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div>
+    <h1>MCP <em>Peaks</em></h1>
+    <p class="tag" id="tag"></p>
+  </div>
+  <div class="stats"><div class="stats" id="stats"></div><select class="lang" id="lang"></select></div>
+</div></header>
+
+<nav class="tabs"><div class="wrap">
+  <div class="tabset" role="tablist">
+    <button class="tab" role="tab" data-view="servers" aria-selected="true" type="button"></button>
+    <button class="tab" role="tab" data-view="categories" aria-selected="false" type="button"></button>
+    <button class="tab" role="tab" data-view="picked" aria-selected="false" type="button"><span id="tpick"></span><small id="pickbadge" hidden>0</small></button>
+  </div>
+  <div class="tabset">
+    <button class="tab" role="tab" data-view="about" aria-selected="false" type="button"></button>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <section id="v-servers">
+    <div class="filters" id="filters">
+      <input class="fld" id="q" type="search">
+      <select class="fld" id="cat"></select>
+      <select class="fld" id="minStars"></select>
+      <select class="fld" id="lic"><option value=""></option><option value="perm"></option><option value="copy"></option><option value="none"></option></select>
+      <select class="fld" id="pk"><option value=""></option><option value="npm">npm</option><option value="PyPi">PyPI</option></select>
+      <div class="pager">
+        <button class="pg" id="prev" type="button" aria-label="Previous page">«</button>
+        <b id="pageno">1 / 1</b>
+        <button class="pg" id="next" type="button" aria-label="Next page">»</button>
+        <select class="fld" id="size" aria-label="Rows per page"><option>50</option><option selected>100</option><option>200</option></select>
+      </div>
+    </div>
+    <div class="opts" id="opts">
+      <span class="count" id="count"></span>
+      <label class="range"><span id="lscore"></span> <input id="minScore" type="range" min="0" max="36" step="1" value="0" aria-label="Min score"><output id="minScoreOut" for="minScore">0</output></label>
+      <label class="check"><input type="checkbox" id="hideStale" checked><span id="lstale"></span></label>
+      <label class="check"><input type="checkbox" id="hideOdd" checked><span id="lodd"></span></label>
+      <label class="check"><input type="checkbox" id="onlyNew"><span id="lnew"></span></label>
+      <label class="check"><input type="checkbox" id="onlyAdded"><span id="ladded"></span></label>
+      <button class="link" id="reset" type="button"></button>
+    </div>
+    <div class="pickbar" id="pickbar" hidden>
+      <strong id="pickn"></strong>
+      <button class="btn" id="copy" type="button"></button>
+      <button class="btn ghost" id="clearPick" type="button"></button>
+      <span id="copymsg" role="status"></span>
+    </div>
+    <div class="tbox"><table id="tbl">
+      <thead><tr>
+        <th>#</th><th data-t="24"></th>
+        <th data-k="n"><button type="button" data-t="25"></button></th>
+        <th data-k="s" class="r"><button type="button" data-t="26"></button></th>
+        <th data-k="st" class="r"><button type="button" data-t="27"></button></th>
+        <th data-k="dl" class="r"><button type="button" data-t="28"></button></th>
+        <th data-k="fk" class="r"><button type="button" data-t="29"></button></th>
+        <th data-t="30"></th>
+        <th data-k="c"><button type="button" data-t="31"></button></th>
+        <th data-t="32"></th>
+        <th data-k="up" class="r"><button type="button" data-t="33"></button></th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+    <div class="bottom"><div class="pager"><button class="pg" id="prev2" type="button" aria-label="Previous page">«</button><b id="pageno2">1 / 1</b><button class="pg" id="next2" type="button" aria-label="Next page">»</button></div></div>
+  </section>
+
+  <section id="v-categories" hidden>
+    <div class="opts" style="padding-top:22px"><span class="count" id="catcount"></span><span data-t="51"></span></div>
+    <div class="tbox"><table class="cats">
+      <thead><tr><th>#</th><th data-t="31"></th><th class="r" data-t="53"></th><th class="r" data-t="54"></th><th class="r" data-t="55"></th><th data-t="56"></th><th class="r" data-t="26"></th></tr></thead>
+      <tbody id="catrows"></tbody>
+    </table></div>
+  </section>
+
+  <section id="v-about" class="about" hidden></section>
+</main>
+<script src="i18n.js"></script>
+<script>
+(function(){
+"use strict";
+var CATS=window.CATS,I18N=window.I18N,LKEY="mcp-peaks-lang",lang="en",L=I18N.en;
+var WAVE='<svg class="wave" viewBox="0 0 110 10" aria-hidden="true"><path d="M2 6c6-6 12-6 18 0s12 6 18 0 12-6 18 0 12 6 18 0 12-6 18 0 12 6 16 1" fill="none" stroke="var(--mango)" stroke-width="3.5" stroke-linecap="round"/></svg>';
+function T(i,n){var s=L[1][i]||I18N.en[1][i];return n===undefined?s:s.replace("{n}",n)}
+var DESC={},DWAIT={};
+function D(o){var t=DESC[lang];return (t&&t[o._i])||o.d}
+function loadDesc(l){
+  if(l==="en"||DESC[l]||DWAIT[l])return;DWAIT[l]=1;
+  fetch("desc-"+l+".json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(a){DESC[l]=a;DWAIT[l]=0;if(lang===l)applyLang()}).catch(function(){DWAIT[l]=0});
+}
+function CN(c){var i=CATS.indexOf(c);return i<0?c:(L[2][i]||c)}
+function pickLang(){
+  var s=null;try{s=localStorage.getItem(LKEY)}catch(e){}
+  if(s&&I18N[s])return s;
+  var prefs=(navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||"en"]);
+  for(var i=0;i<prefs.length;i++){var p=String(prefs[i]).toLowerCase().split("-")[0];if(I18N[p])return p}
+  return "en";
+}
+var ODD={"morluto/rea":1};
+var PERM=/^(MIT|Apache-2\.0|BSD-3-Clause|ISC|Unlicense|CC0-1\.0|CC-BY-4\.0)$/, COPY=/^(AGPL-3\.0|GPL-3\.0|LGPL-2\.1|MPL-2\.0|EUPL-1\.2)$/;
+var KEY="mcp-peaks-picked", VIEWS=["servers","categories","picked","about"];
+var data=[], view="servers", page=1, size=100, sort={k:"s",dir:-1};
+var st={q:"",min:0,stars:0,lic:"",pk:"",cat:"",hideStale:true,hideOdd:true,onlyNew:false,onlyAdded:false};
+var picked={};
+try{(JSON.parse(localStorage.getItem(KEY)||"[]")||[]).forEach(function(n){picked[n]=1})}catch(e){}
+function savePicked(){try{localStorage.setItem(KEY,JSON.stringify(Object.keys(picked)))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function fmt(n){if(!n)return"";if(n>=1e6)return(n/1e6).toFixed(n>=1e7?0:1).replace(/\.0$/,"")+"M";if(n>=1e3)return(n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,"")+"K";return String(n)}
+function tier(s){return s>=28?1:s>=22?2:s>=15?3:4}
+function dateVi(d){
+  if(!d)return"";var p=d.split("-"),full=p.length===3;
+  try{return new Date(Date.UTC(+p[0],+p[1]-1,full?+p[2]:1)).toLocaleDateString(lang==="ar"?"ar-u-nu-latn":lang,full?{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"}:{year:"numeric",month:"short",timeZone:"UTC"})}catch(e){return d}
+}
+function stale(o){return /[ixa]/.test(o.f)}
+function live(o){return !stale(o)&&!ODD[o.n]}
+
+function passes(o){
+  if(view==="picked")return !!picked[o.n];
+  if(o.s<st.min||o.st<st.stars)return false;
+  if(st.cat&&o.c!==st.cat)return false;
+  if(st.hideStale&&stale(o))return false;
+  if(st.hideOdd&&ODD[o.n])return false;
+  if(st.onlyNew&&o.f.indexOf("n")<0)return false;
+  if(st.onlyAdded&&!o.e)return false;
+  if(st.pk&&o.pk.indexOf(st.pk)<0)return false;
+  if(st.lic==="perm"&&!PERM.test(o.l))return false;
+  if(st.lic==="copy"&&!COPY.test(o.l))return false;
+  if(st.lic==="none"&&(PERM.test(o.l)||COPY.test(o.l)))return false;
+  if(st.q){var w=st.q.toLowerCase().split(/\s+/),i;for(i=0;i<w.length;i++)if(w[i]&&o._t.indexOf(w[i])<0)return false}
+  return true;
+}
+function cmp(a,b){
+  var k=sort.k,x,y;
+  if(k==="n"){x=a.n.split("/")[1].toLowerCase();y=b.n.split("/")[1].toLowerCase()}
+  else if(k==="c"){x=CN(a.c);y=CN(b.c);var r=x.localeCompare(y,lang);return r?r*sort.dir:b.s-a.s}
+  else{x=a[k];y=b[k]}
+  if(x<y)return -sort.dir;if(x>y)return sort.dir;return b.s-a.s||b.st-a.st;
+}
+function rowHtml(o,i){
+  var own=o.n.split("/"),on=!!picked[o.n],tags="";
+  if(o.s>=28)tags+='<span class="chip tier">'+esc(T(35))+'</span>';
+  if(o.e)tags+='<span class="chip add">'+esc(T(36))+'</span>';
+  if(o.f.indexOf("n")>=0)tags+='<span class="chip new">'+esc(T(37))+'</span>';
+  if(o.f.indexOf("a")>=0)tags+='<span class="chip bad">'+esc(T(38))+'</span>';
+  else if(o.f.indexOf("x")>=0)tags+='<span class="chip bad">'+esc(T(39))+'</span>';
+  else if(o.f.indexOf("i")>=0)tags+='<span class="chip bad">'+esc(T(40))+'</span>';
+  if(ODD[o.n])tags+='<span class="chip bad">'+esc(T(41))+'</span>';
+  tags+='<span class="chip'+(o.w||o.l==="Unlicensed"?" bad":"")+'">'+esc(o.l==="Unlicensed"?T(42):o.l==="Unknown"?T(43):o.l)+'</span>';
+  o.pk.forEach(function(p){tags+='<span class="chip">'+(p==="PyPi"?"PyPI":p)+'</span>'});
+  return '<tr class="t'+tier(o.s)+'"><td class="idx">'+i+'</td>'+
+    '<td><button type="button" class="pick" data-n="'+esc(o.n)+'" aria-pressed="'+on+'" aria-label="'+esc((on?T(71):T(70))+": "+o.n)+'" title="'+esc(on?T(71):T(70))+'">'+(on?"✓":"+")+'</button></td>'+
+    '<td class="repo"><small>'+esc(own[0])+'</small><a href="'+esc(o.u)+'" target="_blank" rel="noopener">'+esc(own.slice(1).join("/"))+'</a></td>'+
+    '<td class="r"><span class="score" title="'+esc(o.e?T(64):T(26))+'">'+(o.e?"≈":"")+o.s+'</span></td>'+
+    '<td class="r">'+fmt(o.st)+'</td><td class="r">'+fmt(o.dl)+'</td><td class="r">'+fmt(o.fk)+'</td>'+
+    '<td class="desc'+(D(o)===o.d?" en":"")+'">'+esc(D(o))+'</td>'+
+    '<td><button type="button" class="chip cat-c" data-c="'+esc(o.c)+'">'+esc(CN(o.c))+'</button></td>'+
+    '<td><div class="tags">'+tags+'</div></td>'+
+    '<td class="r">'+dateVi(o.up)+'</td></tr>';
+}
+function renderTable(){
+  var list=data.filter(passes).sort(cmp),pages=Math.max(1,Math.ceil(list.length/size));
+  if(page>pages)page=pages;
+  var from=(page-1)*size,h="";
+  list.slice(from,from+size).forEach(function(o,i){h+=rowHtml(o,from+i+1)});
+  if(!list.length)h='<tr><td colspan="11" class="empty">'+esc(view==="picked"?T(50):T(49))+'</td></tr>';
+  $("rows").innerHTML=h;
+  $("count").innerHTML=esc(T(34,list.length))+' <small>/ '+data.length+'</small>';
+  ["pageno","pageno2"].forEach(function(id){$(id).textContent=page+" / "+pages});
+  ["prev","prev2"].forEach(function(id){$(id).disabled=page<=1});
+  ["next","next2"].forEach(function(id){$(id).disabled=page>=pages});
+  document.querySelectorAll("#tbl th[data-k]").forEach(function(th){if(th.dataset.k===sort.k)th.setAttribute("aria-sort",sort.dir<0?"descending":"ascending");else th.removeAttribute("aria-sort")});
+  var np=Object.keys(picked).length;
+  $("pickbadge").hidden=!np;$("pickbadge").textContent=np;
+  $("pickbar").hidden=!(view==="picked"&&np);$("pickn").textContent=T(44,np);
+}
+function renderCats(){
+  var m={};data.forEach(function(o){if(!live(o))return;var c=m[o.c]||(m[o.c]={c:o.c,n:0,pk:0,st:0,top:null});c.n++;c.st+=o.st;if(o.s>=28)c.pk++;if(!c.top||o.s>c.top.s||(o.s===c.top.s&&o.st>c.top.st))c.top=o});
+  var arr=Object.keys(m).map(function(k){return m[k]}).sort(function(a,b){return b.n-a.n}),h="";
+  arr.forEach(function(c,i){h+='<tr class="t'+tier(c.top.s)+'"><td class="idx">'+(i+1)+'</td><td><button type="button" class="catname" data-c="'+esc(c.c)+'">'+esc(CN(c.c))+'</button></td><td class="r">'+c.n+'</td><td class="r">'+(c.pk||"")+'</td><td class="r">'+fmt(c.st)+'</td><td class="repo" style="max-width:none"><a href="'+esc(c.top.u)+'" target="_blank" rel="noopener">'+esc(c.top.n)+'</a></td><td class="r"><span class="score">'+(c.top.e?"≈":"")+c.top.s+'</span></td></tr>'});
+  $("catrows").innerHTML=h;
+  $("catcount").textContent=T(52,arr.length);
+}
+function show(v,fromHash){
+  view=VIEWS.indexOf(v)>=0?v:"servers";
+  document.querySelectorAll(".tab").forEach(function(t){t.setAttribute("aria-selected",t.dataset.view===view?"true":"false")});
+  var tbl=view==="servers"||view==="picked";
+  $("v-servers").hidden=!tbl;$("v-categories").hidden=view!=="categories";$("v-about").hidden=view!=="about";
+  $("filters").hidden=$("opts").hidden=view!=="servers";
+  page=1;
+  if(tbl)renderTable();
+  if(!fromHash){try{history.replaceState(null,"",view==="servers"?location.pathname+location.search:"#"+view)}catch(e){}}
+}
+function applyLang(){
+  L=I18N[lang];document.documentElement.lang=lang==="zh"?"zh-Hans":lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  $("tag").textContent=T(0);
+  var tabs=document.querySelectorAll(".tab");tabs[0].textContent=T(5);tabs[1].textContent=T(6);$("tpick").textContent=T(7);tabs[3].textContent=T(8);
+  $("q").placeholder=T(9);$("q").setAttribute("aria-label",T(9));
+  $("cat").setAttribute("aria-label",T(31));$("minStars").setAttribute("aria-label",T(27));$("lic").setAttribute("aria-label",T(13));$("pk").setAttribute("aria-label",T(17));$("lang").setAttribute("aria-label",T(65));
+  $("minScore").setAttribute("aria-label",T(18));
+  ["prev","prev2"].forEach(function(id){$(id).setAttribute("aria-label",T(68))});["next","next2"].forEach(function(id){$(id).setAttribute("aria-label",T(69))});
+  var ms="";[0,100,1000,5000,10000,30000].forEach(function(v){ms+='<option value="'+v+'">'+esc(v?T(12,fmt(v)):T(11))+'</option>'});
+  $("minStars").innerHTML=ms;$("minStars").value=String(st.stars);
+  var lo=$("lic").options;lo[0].textContent=T(13);lo[1].textContent=T(14);lo[2].textContent=T(15);lo[3].textContent=T(16);
+  $("pk").options[0].textContent=T(17);
+  $("lscore").textContent=T(18);$("lstale").textContent=T(19);$("lodd").textContent=T(20);$("lnew").textContent=T(21);$("ladded").textContent=T(22);
+  $("reset").textContent=T(23);$("copy").textContent=T(45);$("clearPick").textContent=T(46);$("copymsg").textContent="";
+  document.querySelectorAll("[data-t]").forEach(function(e){e.textContent=T(+e.dataset.t)});
+  loadDesc(lang);
+  if(!data.length)return;
+  var cc={};data.forEach(function(o){o._t=(o.n+" "+o.d+" "+D(o)+" "+o.c+" "+CN(o.c)).toLowerCase();cc[o.c]=(cc[o.c]||0)+1});
+  var summit=data.filter(function(o){return live(o)&&o.s>=28}).length,stars=data.reduce(function(a,o){return a+(ODD[o.n]?0:o.st)},0);
+  function stat(v,k){return '<div class="stat"><i></i><div><b>'+v+'</b><span>'+esc(T(k))+'</span></div></div>'}
+  $("stats").innerHTML=stat(data.length,1)+stat(Object.keys(cc).length,2)+stat(summit,3)+stat(fmt(stars),4);
+  var opts='<option value="">'+esc(T(10))+'</option>';
+  Object.keys(cc).sort(function(a,b){return CN(a).localeCompare(CN(b),lang)}).forEach(function(c){opts+='<option value="'+esc(c)+'">'+esc(CN(c))+' ('+cc[c]+')</option>'});
+  $("cat").innerHTML=opts;$("cat").value=st.cat;
+  var link='<a href="https://github.com/tolkonepiu/best-of-mcp-servers">tolkonepiu/best-of-mcp-servers</a>';
+  $("v-about").innerHTML='<h2>'+esc(T(57))+'</h2>'+WAVE+'<p>'+esc(T(58)).replace("{link}",link)+'</p><p>'+esc(T(59))+'</p>'+(T(67)?'<p>'+esc(T(67))+'</p>':'')+'<h2>'+esc(T(60))+'</h2>'+WAVE+'<p>'+esc(T(61))+'</p><p>'+esc(T(62))+'</p><p>'+esc(T(63))+'</p>';
+  renderCats();if(view==="servers"||view==="picked")renderTable();
+}
+function change(){page=1;renderTable()}
+function setCat(c){st.cat=c;$("cat").value=c;show("servers");window.scrollTo(0,0)}
+
+function wire(){
+  var lo="";Object.keys(I18N).forEach(function(k){lo+='<option value="'+k+'">'+esc(I18N[k][0])+'</option>'});
+  $("lang").innerHTML=lo;$("lang").value=lang;
+  $("lang").addEventListener("change",function(e){lang=e.target.value;try{localStorage.setItem(LKEY,lang)}catch(err){}applyLang()});
+  document.querySelectorAll(".tab").forEach(function(t){t.addEventListener("click",function(){show(t.dataset.view)})});
+  window.addEventListener("hashchange",function(){show(location.hash.slice(1),true)});
+  $("q").addEventListener("input",function(e){st.q=e.target.value.trim();change()});
+  $("cat").addEventListener("change",function(e){st.cat=e.target.value;change()});
+  $("minScore").addEventListener("input",function(e){st.min=+e.target.value;$("minScoreOut").textContent=st.min;change()});
+  $("minStars").addEventListener("change",function(e){st.stars=+e.target.value;change()});
+  $("lic").addEventListener("change",function(e){st.lic=e.target.value;change()});
+  $("pk").addEventListener("change",function(e){st.pk=e.target.value;change()});
+  $("size").addEventListener("change",function(e){size=+e.target.value;change()});
+  ["hideStale","hideOdd","onlyNew","onlyAdded"].forEach(function(id){$(id).addEventListener("change",function(e){st[id]=e.target.checked;change()})});
+  function go(d){return function(){page+=d;renderTable();if(this.id.slice(-1)==="2")$("v-servers").scrollIntoView()}}
+  $("prev").addEventListener("click",go(-1));$("prev2").addEventListener("click",go(-1));
+  $("next").addEventListener("click",go(1));$("next2").addEventListener("click",go(1));
+  document.querySelectorAll("#tbl th[data-k] button").forEach(function(b){b.addEventListener("click",function(){
+    var k=b.parentNode.dataset.k;
+    if(sort.k===k)sort.dir=-sort.dir;else sort={k:k,dir:(k==="n"||k==="c")?1:-1};
+    change();
+  })});
+  $("rows").addEventListener("click",function(e){
+    var p=e.target.closest(".pick");
+    if(p){var n=p.dataset.n;if(picked[n])delete picked[n];else picked[n]=1;savePicked();renderTable();return}
+    var c=e.target.closest(".cat-c");if(c)setCat(c.dataset.c);
+  });
+  $("catrows").addEventListener("click",function(e){var c=e.target.closest(".catname");if(c)setCat(c.dataset.c)});
+  $("clearPick").addEventListener("click",function(){picked={};savePicked();renderTable()});
+  $("copy").addEventListener("click",function(){
+    var lines=data.filter(function(o){return picked[o.n]}).sort(function(a,b){return b.s-a.s}).map(function(o){return"- "+o.n+" ("+(CN(o.c))+", "+T(26)+" "+(o.e?"≈":"")+o.s+(o.st?", ★ "+fmt(o.st):"")+") "+o.u});
+    var msg=$("copymsg"),fail=T(48);
+    try{navigator.clipboard.writeText(lines.join("\n")).then(function(){msg.textContent=T(47,lines.length)},function(){msg.textContent=fail})}catch(err){msg.textContent=fail}
+  });
+  $("reset").addEventListener("click",function(){
+    st={q:"",min:0,stars:0,lic:"",pk:"",cat:"",hideStale:true,hideOdd:true,onlyNew:false,onlyAdded:false};
+    $("q").value="";$("cat").value="";$("minScore").value=0;$("minScoreOut").textContent="0";$("minStars").value="0";$("lic").value="";$("pk").value="";
+    $("hideStale").checked=true;$("hideOdd").checked=true;$("onlyNew").checked=false;$("onlyAdded").checked=false;
+    sort={k:"s",dir:-1};change();
+  });
+}
+
+lang=pickLang();applyLang();
+fetch("data.json").then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+  data=d;data.forEach(function(o,i){o._i=i});
+  wire();applyLang();show(location.hash.slice(1)||"servers",true);
+}).catch(function(){
+  $("tag").textContent=T(66);
+});
+})();
+</script>
+</body>
+</html>
