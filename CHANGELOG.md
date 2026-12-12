@@ -15,7 +15,7 @@ First public release.
   with estimated scores marked "≈".
 - Search, and filters for category, minimum stars, licence type, package
   manager and minimum score. Sorting by any column, with pagination.
-- Summit tier for servers scoring 28 or more.
+- Summit tier for active servers scoring 28 or more.
 - Shortlist kept in the browser, with a copy-as-list button.
 - Categories tab with server counts, total stars and the leading server.
 - Inactive, archived and unverified entries hidden by default.

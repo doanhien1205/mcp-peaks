@@ -67,7 +67,7 @@ Find what you need, press **+** on the ones you like, and copy your shortlist wi
 
 - **One ranked table** — score, stars, downloads per month, forks, category, licence and last update for every server. Click a column header to sort; click again to reverse.
 - **Filters that stack** — search by name or description, then narrow by category, minimum stars, licence type, npm or PyPI, and minimum score.
-- **Summit tier** — the 47 servers scoring 28 or more carry a Summit tag, so the top of the field is visible at a glance.
+- **Summit tier** — the 47 active servers scoring 28 or more make up the summit tier, so the top of the field is visible at a glance.
 - **Shortlist** — press **+** on any row, review your picks in their own tab, and copy them as a list with links. Saved in `localStorage`, never sent anywhere.
 - **Honest about weak signals** — abandoned and archived projects are hidden by default, estimated scores are marked with **≈**, and numbers that could not be verified are hidden until you ask for them.
 - **13 languages** — English, 简体中文, Español, Português, 日本語, 한국어, Deutsch, Français, Русский, हिन्दी, Bahasa Indonesia, العربية and Tiếng Việt. The page picks your browser's language; server descriptions are translated too.

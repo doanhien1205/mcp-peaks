@@ -19,7 +19,7 @@ Không cần cài đặt hay đăng nhập: đây là một trang tĩnh, và dan
 ## Tính năng
 
 - **Một bảng xếp hạng**: điểm, sao, lượt tải mỗi tháng, fork, danh mục, giấy phép và ngày cập nhật của từng server.
-- **Vùng Đỉnh**: 47 server từ 28 điểm trở lên mang nhãn riêng.
+- **Vùng Đỉnh**: 47 server còn hoạt động đạt từ 28 điểm trở lên mang nhãn riêng.
 - **Rõ ràng về số liệu yếu**: dự án ngừng hoạt động hoặc đã lưu trữ được ẩn mặc định, điểm ước tính có dấu **≈**, số liệu chưa xác minh được ẩn cho đến khi bạn bỏ tích.
 - **13 ngôn ngữ**: Anh, Trung, Tây Ban Nha, Bồ Đào Nha, Nhật, Hàn, Đức, Pháp, Nga, Hindi, Indonesia, Ả Rập và Việt. Trang tự chọn theo ngôn ngữ trình duyệt; mô tả server cũng được dịch.
 - **Tiếng Ả Rập lật bố cục** từ phải sang trái.
